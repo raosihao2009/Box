@@ -76,6 +76,7 @@
         android:banner="@drawable/banner"
         android:theme="@style/Theme.Aerial"
         android:allowBackup="false"
+        tools:replace="android:allowBackup"
         android:supportsRtl="true"
         android:hardwareAccelerated="true"
         android:largeHeap="true"
