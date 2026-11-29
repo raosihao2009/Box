@@ -86,6 +86,7 @@ dependencies {
     implementation("org.greenrobot:eventbus:3.3.1")
     implementation("com.orhanobut:hawk:2.0.1")
     implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.google.guava:guava:32.1.3-android")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     kapt("com.github.bumptech.glide:compiler:4.16.0")
     implementation("me.jessyan:autosize:1.2.1")
