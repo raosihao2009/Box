@@ -53,6 +53,13 @@ kapt {
     }
 }
 
+// xpp3 与 Android 框架内置的 XmlPullParser 实现冲突，R8 混淆阶段会报接口实现冲突，全局排除。
+configurations.all {
+    exclude(group = "xpp3", module = "xpp3")
+    exclude(group = "xpp3", module = "xpp3_min")
+    exclude(group = "org.xmlpull", module = "xpp3")
+}
+
 dependencies {
     api(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
