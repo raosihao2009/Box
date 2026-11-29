@@ -255,7 +255,7 @@ object AppCatalog {
                         .getOrNull()?.let { if (home) it.copy(label = homeLabel) else it }
                 }
             }.awaitAll().filterNotNull()
-        }.plus(shortcuts(context, pm)).also {
+        }.plus(shortcuts(context, pm)).plus(boxTile(context)).also {
             val now = android.os.SystemClock.uptimeMillis()
             lastTiming = longArrayOf(started, queried, now)
             loaded = it
@@ -291,6 +291,30 @@ object AppCatalog {
     }
 
     private const val KIDS_KEY = "shortcut:kids"
+
+    /** TVBox 影视入口：影视模块已编进同一 APK，按组件名直接拉起其主页。 */
+    private fun boxTile(context: Context): AppEntry {
+        val component = ComponentName("com.github.tvbox.osc", "com.github.tvbox.osc.ui.activity.HomeActivity")
+        val art = runCatching {
+            TileArtFactory.fromIcon(
+                context.getDrawable(com.github.tvbox.osc.R.drawable.app_icon)
+                    ?: context.packageManager.defaultActivityIcon, null
+            )
+        }.recoverCatching {
+            Log.w(TAG, "could not draw the TVBox tile", it)
+            TileArtFactory.forSystem(SystemTile.Store)
+        }.getOrThrow()
+        return AppEntry(
+            packageName = BOX_KEY,
+            label = context.getString(R.string.tile_tvbox),
+            component = component,
+            leanback = false,
+            removable = false,
+            art = art,
+        )
+    }
+
+    private const val BOX_KEY = "box:tvbox"
 
     /** A tile of the app's [tint] alone, for one whose picture is read a moment later. Not kept in [cache]. */
     private fun placeholder(tint: androidx.compose.ui.graphics.Color): TileArt {

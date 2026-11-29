@@ -107,4 +107,7 @@ dependencies {
     // Phone setup page (a tiny LAN web server) and the QR code that opens it.
     implementation("org.nanohttpd:nanohttpd:2.3.1")
     implementation("com.google.zxing:core:3.5.3")
+
+    // TVBox 影视模块（:box 库）并入同一 APK。
+    implementation(project(":box"))
 }

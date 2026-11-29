@@ -1,0 +1,22 @@
+plugins {
+    id("com.android.library")
+}
+
+android {
+    namespace = "com.whl.quickjs.android"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 21
+        targetSdk = 28
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+}
