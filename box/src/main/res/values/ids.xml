@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 直播控制器加载进度条控件 id：旧工具链下由传递依赖透出，新 AGP 严格 R 类后需在本模块显式声明 -->
+    <item name="loading" type="id"/>
+</resources>

@@ -106,6 +106,13 @@
         <item name="android:windowFullscreen">true</item>
     </style>
 
+    <!-- 文件选择器占位主题（file-chooser AAR 在新工具链下未透出该样式，这里补齐以通过编译） -->
+    <style name="FileChooserStyle" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
     <!-- Volume / Brightness Bar -->
     <style name="video_vertical_progressBar">
         <item name="android:maxWidth">12dp</item>
