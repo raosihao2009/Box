@@ -83,6 +83,7 @@ dependencies {
     implementation("com.github.CymChad:BaseRecyclerViewAdapterHelper:2.9.49-androidx")
     implementation("com.kingja.loadsir:loadsir:1.3.8")
     implementation("org.greenrobot:eventbus:3.3.1")
+    implementation("com.orhanobut:hawk:2.0.1")
     implementation("com.google.code.gson:gson:2.10.1")
     implementation("com.github.bumptech.glide:glide:4.16.0")
     kapt("com.github.bumptech.glide:compiler:4.16.0")
