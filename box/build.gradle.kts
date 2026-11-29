@@ -122,7 +122,8 @@ dependencies {
     implementation("io.github.inflationx:calligraphy3:3.1.1")
 
     implementation("com.yanzhenjie.andserver:api:2.1.12")
-    kapt("com.yanzhenjie.andserver:processor:2.1.12")
+    // 注：andserver 2.1.12 的注解处理器在 AGP 8.12 / Kotlin 2.2 的 kapt 下崩溃，首版先不启用其处理器。
+    // kapt("com.yanzhenjie.andserver:processor:2.1.12")
 
     implementation("com.github.ctiao:DanmakuFlameMaster:0.9.25")
     implementation("org.simpleframework:simple-xml:2.7.1") {
