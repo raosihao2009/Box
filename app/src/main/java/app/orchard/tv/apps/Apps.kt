@@ -294,7 +294,9 @@ object AppCatalog {
 
     /** TVBox 影视入口：影视模块已编进同一 APK，按组件名直接拉起其主页。 */
     private fun boxTile(context: Context): AppEntry {
-        val component = ComponentName("com.github.tvbox.osc", "com.github.tvbox.osc.ui.activity.HomeActivity")
+        // box 页面与主程序同包，显式启动必须用当前安装包名（applicationId），
+        // 而不是 :box 模块的 namespace，否则 PackageManager 按包名解析不到组件。
+        val component = ComponentName(context.packageName, "com.github.tvbox.osc.ui.activity.HomeActivity")
         val art = runCatching {
             TileArtFactory.fromIcon(
                 context.getDrawable(com.github.tvbox.osc.R.drawable.app_icon)
