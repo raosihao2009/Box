@@ -321,3 +321,7 @@
 -keepclassmembers,allowobfuscation class * { @org.simpleframework.xml.Element <fields>; }
 -keepclassmembers,allowobfuscation class * { @org.simpleframework.xml.Attribute <fields>; }
 -keepclassmembers,allowobfuscation class * { @org.simpleframework.xml.ElementList <fields>; }
+
+# xwalk(Crosswalk) 内核解压为 jar 后，编译期不会生成 org.xwalk.core.R 类，
+# R8 校验其字节码引用的 R$string/R$drawable 等会判为缺失；这些为可选引用，直接忽略。
+-dontwarn org.xwalk.**
