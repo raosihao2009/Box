@@ -2,6 +2,9 @@
 <resources>
     <attr name="fontPath" format="string" />
     <attr name="textFieldStyle" format="reference" />
+    <!-- xwalk 选择对话框样式引用的自定义属性 -->
+    <attr name="select_dialog_singlechoice" format="reference" />
+    <attr name="select_dialog_multichoice" format="reference" />
 
     <declare-styleable name="themeColor">
         <attr name="color_theme" format="color|reference" />
