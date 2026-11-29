@@ -223,6 +223,7 @@
     <string name="notice_boot_off">Теледидар қосылғанда %1$s енді ашылмайды</string>
     <string name="tile_stock_home">ТД басты экраны</string>
     <string name="tile_kids">Балаларға</string>
+    <string name="tile_tvbox">Фильмдер</string>
     <string name="ss_videos">Бейне</string>
     <string name="ss_videos_hint">Телефон бетінен MP4 немесе MOV қосыңыз. Интернетсіз ойнатылады; бейне болмаса, фотолар көрсетіледі.</string>
     <string name="ss_system">Жүйелік</string>

@@ -17,10 +17,10 @@ jobs:
           distribution: 'temurin'
 
       - name: Build library modules (box, quickjs)
-        run: ./gradlew :box:assembleRelease :quickjs:assembleRelease --no-daemon
+        run: ./gradlew :box:assembleRelease :quickjs:assembleRelease --no-daemon --no-configuration-cache --stacktrace
 
       - name: Build Aerial standard / guard release APKs
-        run: ./gradlew assembleStandardRelease assembleGuardRelease --no-daemon
+        run: ./gradlew assembleStandardRelease assembleGuardRelease --no-daemon --no-configuration-cache --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
